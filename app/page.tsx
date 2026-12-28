@@ -3,6 +3,7 @@ import { siteUrl } from "@/lib/site-url";
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
+import { editorialPages, editorialPath, fadeGuide, type Locale } from '@/lib/editorial';
 import Team from '@/components/Team';
 import Gallery from '@/components/Gallery';
 import About from '@/components/About';
@@ -24,6 +25,14 @@ export const metadata: Metadata = {
     images: [{ url: "/business.jpg", alt: "Chicho Barbershop exterior in Trenton, NJ" }],
   },
 };
+
+function serviceLinks(locale: Locale) {
+  const cardServices = ['haircuts', 'haircuts', 'beard', 'braids', 'nails'];
+  return {
+    cards: cardServices.map((id) => editorialPath(editorialPages.find((page) => page.id === id)!, locale)),
+    guide: editorialPath(fadeGuide, locale),
+  };
+}
 
 export default function Home() {
   return (
@@ -179,7 +188,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Services />
+        <Services links={{ en: serviceLinks('en'), es: serviceLinks('es') }} />
         <Team />
         <Gallery />
         <About />

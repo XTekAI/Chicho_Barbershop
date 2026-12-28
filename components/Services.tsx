@@ -1,49 +1,46 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
 
-const BOOKING_URL = 'https://book.squareup.com/appointments/fizei3yso5d64r/location/LE9WWBS6A0PFZ/services?buttonTextColor=000000&color=0eee1d&locale=en&referrer=so';
-
 const servicesMeta = [
-    { img: '/haircut.png', alt: 'Barber giving a regular haircut to a client at Chicho Barbershop', href: BOOKING_URL, external: true, icon: (
+    { img: '/haircut.png', alt: 'Barber giving a regular haircut to a client at Chicho Barbershop', icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ADFF2F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M6 9l6 6 6-6" /><path d="M12 3v12M8 21h8M12 15v6" />
         </svg>
     )},
-    { img: '/fade.png', alt: 'Clean fade haircut blended with precision at Chicho Barbershop', href: BOOKING_URL, external: true, icon: (
+    { img: '/fade.png', alt: 'Clean fade haircut blended with precision at Chicho Barbershop', icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ADFF2F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="12" cy="5" r="3" /><path d="M12 8v8M8 14l4 4 4-4" /><path d="M5 19h14" />
         </svg>
     )},
-    { img: '/beard.png', alt: 'Haircut and beard trim combo service at Chicho Barbershop', href: BOOKING_URL, external: true, icon: (
+    { img: '/beard.png', alt: 'Haircut and beard trim combo service at Chicho Barbershop', icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ADFF2F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M9 3H5a2 2 0 00-2 2v4a10 10 0 0014 9 10 10 0 0014-9V5a2 2 0 00-2-2h-4" /><path d="M9 3a6 6 0 006 6" />
         </svg>
     )},
-    { img: '/team/maria-work/braids 1.jpeg', alt: 'Professional braids service at Chicho Barbershop by María', href: '/team/maria', external: false, icon: (
+    { img: '/team/maria-work/braids 1.jpeg', alt: 'Professional braids service at Chicho Barbershop by María', icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ADFF2F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 2C8 2 5 5 5 9c0 2.5 1.2 4.7 3 6.2V20h8v-4.8c1.8-1.5 3-3.7 3-6.2 0-4-3-7-7-7z" /><path d="M9 20h6M10 17v3M14 17v3" />
         </svg>
     )},
-    { img: '/team/gabi-work/nails 1.jpeg', alt: 'Nail services at Chicho Barbershop by Gaby', href: '/team/gabi', external: false, icon: (
+    { img: '/team/gabi-work/nails 1.jpeg', alt: 'Nail services at Chicho Barbershop by Gaby', icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ADFF2F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 2a5 5 0 015 5c0 1.5-.7 2.8-1.7 3.8L18 22H6l2.7-11.2C7.7 9.8 7 8.5 7 7a5 5 0 015-5z" /><path d="M9 22l1-4h4l1 4" />
         </svg>
     )},
 ];
 
-function ServiceCard({ name, desc, img, alt, href, external, icon, index }: {
+function ServiceCard({ name, desc, img, alt, href, icon, index }: {
     name: string; desc: string; img: string; alt: string;
-    href: string; external: boolean; icon: React.ReactNode; index: number;
+    href: string; icon: React.ReactNode; index: number;
 }) {
     return (
-        <a
+        <Link
             href={href}
-            target={external ? '_blank' : '_self'}
-            rel={external ? 'noopener noreferrer' : undefined}
             className="reveal card-bg"
             style={{ overflow: 'hidden', transition: 'border-color 0.3s ease, transform 0.3s ease', transitionDelay: `${index * 0.07}s`, cursor: 'pointer', display: 'flex', flexDirection: 'column', textDecoration: 'none' }}
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = '#ADFF2F'; (e.currentTarget as HTMLElement).style.transform = 'translateY(-4px)'; }}
@@ -60,11 +57,11 @@ function ServiceCard({ name, desc, img, alt, href, external, icon, index }: {
                 <h3 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.3rem', letterSpacing: '0.04em', color: 'white', marginBottom: '0.5rem' }}>{name}</h3>
                 <p style={{ color: 'var(--muted)', fontSize: '0.875rem', lineHeight: 1.6 }}>{desc}</p>
             </div>
-        </a>
+        </Link>
     );
 }
 
-export default function Services() {
+export default function Services({ links }: { links: Record<'en' | 'es', { cards: string[]; guide: string }> }) {
     const sectionRef = useRef<HTMLElement>(null);
     const { lang } = useLanguage();
     const t = translations[lang].services;
@@ -78,7 +75,7 @@ export default function Services() {
         return () => observer.disconnect();
     }, []);
 
-    const services = servicesMeta.map((meta, i) => ({ ...meta, ...t.items[i] }));
+    const services = servicesMeta.map((meta, i) => ({ ...meta, ...t.items[i], href: links[lang].cards[i] }));
 
     return (
         <section id="services" ref={sectionRef} className="section-padding" style={{ background: 'var(--charcoal)' }}>
@@ -97,6 +94,11 @@ export default function Services() {
                 <div className="services-grid-2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem', maxWidth: '600px', margin: '0 auto' }}>
                     {services.slice(3).map((s, i) => <ServiceCard key={i} {...s} index={i + 3} />)}
                 </div>
+                <p className="mt-6 text-center">
+                    <a href={links[lang].guide} className="text-[#adff2f] underline underline-offset-4">
+                        {lang === 'es' ? '¿Cada cuánto conviene retocar un fade?' : 'How often should you refresh a fade?'}
+                    </a>
+                </p>
             </div>
 
             <style jsx>{`

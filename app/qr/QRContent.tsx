@@ -166,7 +166,7 @@ export default function QRContent() {
                         />
                     </div>
                     <div style={{ textAlign: 'center' }}>
-                        <div style={{
+                        <h1 style={{
                             fontFamily: 'var(--font-bebas, sans-serif)',
                             fontSize: '1.9rem',
                             letterSpacing: '0.08em',
@@ -174,7 +174,7 @@ export default function QRContent() {
                             lineHeight: 1,
                         }}>
                             CHICHO <span style={{ color: '#ADFF2F' }}>BARBERSHOP</span>
-                        </div>
+                        </h1>
                         <div suppressHydrationWarning style={{ color: '#666', fontSize: '0.82rem', marginTop: '0.35rem', letterSpacing: '0.05em' }}>
                             {t.location}
                         </div>

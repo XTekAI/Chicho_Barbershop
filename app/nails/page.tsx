@@ -125,7 +125,7 @@ export default function NailsPage() {
 
                     {/* Name & brand */}
                     <div style={{ textAlign: 'center' }}>
-                        <div style={{
+                        <h1 style={{
                             fontSize: '2rem',
                             fontWeight: '800',
                             letterSpacing: '0.04em',
@@ -133,9 +133,8 @@ export default function NailsPage() {
                             color: '#F5D78E',
                             textShadow: '0 0 30px rgba(201,168,76,0.4)',
                         }}>
-                            C<span style={{ color: '#fff', opacity: 0.85 }}>&</span>G
-                        </div>
-                        <div style={{
+                            C<span style={{ color: '#fff', opacity: 0.85 }}>&</span>G{' '}
+                            <span style={{ display: 'block',
                             fontSize: '0.72rem',
                             letterSpacing: '0.28em',
                             color: '#C9A84C',
@@ -144,7 +143,8 @@ export default function NailsPage() {
                             fontWeight: 500,
                         }}>
                             NAILS STUDIO
-                        </div>
+                            </span>
+                        </h1>
                         <div style={{
                             color: '#6b5a3a',
                             fontSize: '0.78rem',

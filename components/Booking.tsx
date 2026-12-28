@@ -94,6 +94,21 @@ export default function Booking() {
                             </div>
                         ))}
 
+                        <div className="card-bg space-y-2 p-6">
+                            <h3 className="text-lg font-semibold text-white">
+                                {lang === 'es' ? 'Cómo llegar desde Hamilton, NJ' : 'Getting here from Hamilton, NJ'}
+                            </h3>
+                            <p className="text-sm leading-relaxed text-[#b5b5b5]">
+                                {lang === 'es'
+                                    ? 'La barbería está en 869 E State St, Trenton, NJ 08609. Abre el mapa y cambia el punto de partida por tu dirección para ver la ruta.'
+                                    : 'The shop is at 869 E State St, Trenton, NJ 08609. Open the map and replace the starting point with your address to get directions.'}
+                            </p>
+                            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Hamilton+Township%2C+NJ&amp;destination=869+E+State+St%2C+Trenton%2C+NJ+08609"
+                                target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-[#adff2f] underline underline-offset-4">
+                                {lang === 'es' ? 'Ver ruta desde Hamilton' : 'Get directions from Hamilton'}
+                            </a>
+                        </div>
+
                         <div className="reveal card-bg" style={{ overflow: 'hidden', borderRadius: '12px' }}>
                             <iframe
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3046.5!2d-74.74!3d40.22!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s869+E+State+St%2C+Trenton%2C+NJ+08609!5e0!3m2!1sen!2sus!4v1700000000000"

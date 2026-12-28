@@ -98,19 +98,12 @@ export default function TeamProfile({ member }: { member: TeamMember }) {
                         </div>
 
                         <div style={{ flex: 1, minWidth: '250px' }}>
-                            <span style={{
-                                display: 'inline-block', fontSize: '0.75rem', fontWeight: 700,
-                                letterSpacing: '0.15em', textTransform: 'uppercase',
-                                color: member.accent, marginBottom: '0.5rem',
-                            }}>
-                                {member.role}
-                            </span>
                             <h1 style={{
                                 fontFamily: "'Bebas Neue', sans-serif",
-                                fontSize: 'clamp(3rem, 6vw, 5rem)',
+                                fontSize: 'clamp(2.25rem, 5vw, 4.5rem)',
                                 lineHeight: 1, color: 'white', marginBottom: '1rem',
                             }}>
-                                {member.name}
+                                {member.name}, {member.role}
                             </h1>
 
                             {/* Specialty badge */}
