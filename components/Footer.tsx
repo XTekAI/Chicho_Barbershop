@@ -4,6 +4,7 @@ import Image from 'next/image';
 import brandLogo from '@/public/chicho-logo.webp';
 
 import { useLanguage, type Lang } from '@/context/LanguageContext';
+import { shopDirectionsUrl } from '@/lib/site-url';
 import { translations } from '@/lib/translations';
 
 export default function Footer({ locale }: { locale?: Lang }) {
@@ -72,7 +73,7 @@ export default function Footer({ locale }: { locale?: Lang }) {
                                 onMouseEnter={(e) => ((e.target as HTMLElement).style.color = '#00FF2A')}
                                 onMouseLeave={(e) => ((e.target as HTMLElement).style.color = '#555')}
                             >(609) 310-8842</a>
-                            <a href="https://www.google.com/maps/place/Chicho+Barbershop+LLC/@40.2236008,-74.7477965,17z/data=!3m1!4b1!4m6!3m5!1s0x89c15905d680000f:0xf9cfbe8453285485!8m2!3d40.2235967!4d-74.7452216!16s%2Fg%2F11yfqkx5c3" target="_blank" rel="noopener noreferrer"
+                            <a href={shopDirectionsUrl} target="_blank" rel="noopener noreferrer"
                                 style={{ color: '#888', textDecoration: 'none', fontSize: '0.875rem', lineHeight: 1.5, transition: 'color 0.2s ease' }}
                                 onMouseEnter={(e) => ((e.target as HTMLElement).style.color = '#00FF2A')}
                                 onMouseLeave={(e) => ((e.target as HTMLElement).style.color = '#555')}

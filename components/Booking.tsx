@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { shopDirectionsUrl } from '@/lib/site-url';
 import { translations } from '@/lib/translations';
 
 const dayTimes = [
@@ -33,7 +34,7 @@ export default function Booking() {
             icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="#ADFF2F"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" /></svg>,
             label: t.address,
             value: '869 E State St, Trenton, NJ 08609',
-            href: 'https://www.google.com/maps/place/Chicho+Barbershop+LLC/@40.2236008,-74.7477965,17z/data=!3m1!4b1!4m6!3m5!1s0x89c15905d680000f:0xf9cfbe8453285485!8m2!3d40.2235967!4d-74.7452216!16s%2Fg%2F11yfqkx5c3',
+            href: shopDirectionsUrl,
             hours: null,
         },
         {
@@ -96,16 +97,16 @@ export default function Booking() {
 
                         <div className="card-bg space-y-2 p-6">
                             <h3 className="text-lg font-semibold text-white">
-                                {lang === 'es' ? 'Cómo llegar desde Hamilton, NJ' : 'Getting here from Hamilton, NJ'}
+                                {lang === 'es' ? 'Cómo llegar' : 'Getting here'}
                             </h3>
                             <p className="text-sm leading-relaxed text-[#b5b5b5]">
                                 {lang === 'es'
-                                    ? 'La barbería está en 869 E State St, Trenton, NJ 08609. Abre el mapa y cambia el punto de partida por tu dirección para ver la ruta.'
-                                    : 'The shop is at 869 E State St, Trenton, NJ 08609. Open the map and replace the starting point with your address to get directions.'}
+                                    ? 'La barbería está en 869 E State St, Trenton, NJ 08609. Abre Google Maps para ver la ruta desde tu ubicación.'
+                                    : 'The shop is at 869 E State St, Trenton, NJ 08609. Open Google Maps to get directions from your location.'}
                             </p>
-                            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Hamilton+Township%2C+NJ&amp;destination=869+E+State+St%2C+Trenton%2C+NJ+08609"
+                            <a href={shopDirectionsUrl}
                                 target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-[#adff2f] underline underline-offset-4">
-                                {lang === 'es' ? 'Ver ruta desde Hamilton' : 'Get directions from Hamilton'}
+                                {lang === 'es' ? 'Ver ruta en Google Maps' : 'Get directions in Google Maps'}
                             </a>
                         </div>
 
