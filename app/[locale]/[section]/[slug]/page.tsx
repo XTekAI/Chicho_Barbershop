@@ -6,6 +6,8 @@ import { editorialPages, editorialPath, editorialPaths, fadeGuide, findEditorial
 import { shopBookingUrl } from '@/lib/site-url';
 import { getTeamMember } from '@/lib/team-data';
 import { stories } from '@/lib/editorial-stories';
+import SiteChrome from '@/components/SiteChrome';
+import { translations } from '@/lib/translations';
 import styles from './editorial.module.css';
 
 interface PageProps {
@@ -14,12 +16,10 @@ interface PageProps {
 
 const copy = {
     en: {
-        book: 'Book this service',
         meet: 'Meet',
         work: 'See work by',
     },
     es: {
-        book: 'Reservar este servicio',
         meet: 'Conoce a',
         work: 'Mira el trabajo de',
     },
@@ -78,20 +78,8 @@ export default async function EditorialPage({ params }: PageProps) {
     const headline = content.title.endsWith(city) ? content.title.slice(0, -city.length) : content.title;
 
     return (
+        <SiteChrome locale={locale} alternateHref={editorialPath(page, otherLocale)}>
         <main lang={locale} className={styles.page}>
-            <nav className={styles.nav} aria-label={es ? 'Navegación' : 'Navigation'}>
-                <Link href="/" className={styles.brand} aria-label="Chicho Barbershop">
-                    <Image src="/chicho-logo.webp" alt="" width={39} height={44} />
-                    <span>Chicho Barbershop</span>
-                </Link>
-                <div className={styles.navLinks}>
-                    <Link href="/#services">{es ? 'Servicios' : 'Services'}</Link>
-                    <Link href="/#contact">{es ? 'Ubicación' : 'Location'}</Link>
-                    <Link href={editorialPath(page, otherLocale)} hrefLang={otherLocale} lang={otherLocale} className={styles.language}>
-                        {otherLocale === 'es' ? 'ES' : 'EN'}
-                    </Link>
-                </div>
-            </nav>
 
             <article>
                 <header className={styles.hero}>
@@ -104,10 +92,10 @@ export default async function EditorialPage({ params }: PageProps) {
                             <h1>{headline}{headline !== content.title && <span>{city}</span>}</h1>
                             <p className={styles.lede}>{story.intro}</p>
                             <div className={styles.actions}>
-                                {bookingUrl && !guide ? <a className={styles.button} href={bookingUrl} target="_blank" rel="noopener noreferrer">{text.book}<span aria-hidden="true">↗</span></a> :
-                                    <a className={styles.button} href="#looks">{es ? 'Cuándo volver' : 'When to go back'}<span aria-hidden="true">↓</span></a>}
-                                {guide ? <a href="#care" className={styles.quietLink}>{es ? 'Cómo cuidarlo' : 'Hair care'}</a> :
-                                    <a href="#looks" className={styles.quietLink}>{es ? 'Ver estilos' : 'Explore the styles'}</a>}
+                                {bookingUrl && !guide ? <a className="btn-primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">{translations[locale].hero.bookCta}<span aria-hidden="true">↗</span></a> :
+                                    <a className="btn-primary" href="#looks">{es ? 'Cuándo volver' : 'When to go back'}<span aria-hidden="true">↓</span></a>}
+                                {guide ? <a href="#care" className="btn-outline">{es ? 'Cómo cuidarlo' : 'Hair care'}</a> :
+                                    <a href="#looks" className="btn-outline">{es ? 'Ver estilos' : 'Explore the styles'}</a>}
                             </div>
                         </div>
                     </div>
@@ -188,15 +176,7 @@ export default async function EditorialPage({ params }: PageProps) {
                     </div>
                 </section>
             </article>
-            <footer className={styles.footer}>
-                <div className={styles.wrap}>
-                    <Link href="/" className={styles.brand} aria-label="Chicho Barbershop">
-                        <Image src="/chicho-logo.webp" alt="" width={52} height={59} /><span>Chicho Barbershop</span>
-                    </Link>
-                    <Link href="/#contact">869 E State St, Trenton, NJ 08609</Link>
-                    <a href="tel:+16093108842">(609) 310-8842</a>
-                </div>
-            </footer>
         </main>
+        </SiteChrome>
     );
 }

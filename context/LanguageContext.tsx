@@ -1,17 +1,19 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 
-type Lang = 'en' | 'es';
+export type Lang = 'en' | 'es';
 
 interface LanguageContextType {
     lang: Lang;
     toggleLang: () => void;
+    setLanguage: (lang: Lang) => void;
 }
 
 const LanguageContext = createContext<LanguageContextType>({
     lang: 'en',
     toggleLang: () => {},
+    setLanguage: () => {},
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -22,16 +24,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         if (saved === 'en' || saved === 'es') setLang(saved);
     }, []);
 
-    const toggleLang = () => {
-        setLang((prev) => {
-            const next = prev === 'en' ? 'es' : 'en';
-            localStorage.setItem('lang', next);
-            return next;
-        });
-    };
+    const setLanguage = useCallback((next: Lang) => {
+        localStorage.setItem('lang', next);
+        setLang(next);
+    }, []);
+    const toggleLang = () => setLanguage(lang === 'en' ? 'es' : 'en');
 
     return (
-        <LanguageContext.Provider value={{ lang, toggleLang }}>
+        <LanguageContext.Provider value={{ lang, toggleLang, setLanguage }}>
             {children}
         </LanguageContext.Provider>
     );

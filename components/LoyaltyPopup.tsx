@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage, type Lang } from '@/context/LanguageContext';
 import { useLoyalty } from '@/context/LoyaltyContext';
 import { translations } from '@/lib/translations';
 
@@ -9,20 +9,21 @@ const LOYALTY_URL = 'https://app.myloyalink.com/join/1458264a-b13f-403f-8d87-6ce
 const STORAGE_KEY = 'loyaltyPopupSeen';
 const SHOW_DELAY_MS = 2000;
 
-export default function LoyaltyPopup() {
+export default function LoyaltyPopup({ autoOpen = false, locale }: { autoOpen?: boolean; locale?: Lang }) {
     const { open, openLoyalty, closeLoyalty } = useLoyalty();
-    const { lang } = useLanguage();
+    const { lang: preferredLanguage } = useLanguage();
+    const lang = locale ?? preferredLanguage;
     const t = translations[lang].loyalty;
 
     // Auto-open once per visitor; opening it from the menu always works.
     useEffect(() => {
-        if (localStorage.getItem(STORAGE_KEY) === 'true') return;
+        if (!autoOpen || localStorage.getItem(STORAGE_KEY) === 'true') return;
         const timer = setTimeout(() => {
             localStorage.setItem(STORAGE_KEY, 'true');
             openLoyalty();
         }, SHOW_DELAY_MS);
         return () => clearTimeout(timer);
-    }, [openLoyalty]);
+    }, [autoOpen, openLoyalty]);
 
     const close = closeLoyalty;
 

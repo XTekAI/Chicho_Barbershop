@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { teamMembers, getTeamMember } from '@/lib/team-data';
+import SiteChrome from '@/components/SiteChrome';
 import TeamProfile from '@/components/TeamProfile';
 import type { Metadata } from 'next';
 
@@ -26,5 +27,9 @@ export default async function TeamMemberPage({ params }: PageProps) {
     const { slug } = await params;
     const member = getTeamMember(slug);
     if (!member) notFound();
-    return <TeamProfile member={member} />;
+    return (
+        <SiteChrome>
+            <main><TeamProfile member={member} /></main>
+        </SiteChrome>
+    );
 }

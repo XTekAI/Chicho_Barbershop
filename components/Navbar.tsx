@@ -1,17 +1,33 @@
 'use client';
 
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import brandLogo from '@/public/chicho-logo.webp';
 
 import { useState, useEffect } from 'react';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage, type Lang } from '@/context/LanguageContext';
 import { useLoyalty } from '@/context/LoyaltyContext';
 import { translations } from '@/lib/translations';
 
-export default function Navbar() {
+export default function Navbar({ home = false, locale, alternateHref }: { home?: boolean; locale?: Lang; alternateHref?: string }) {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
-    const { lang, toggleLang } = useLanguage();
+    const { lang: preferredLanguage, toggleLang, setLanguage } = useLanguage();
+    const lang = locale ?? preferredLanguage;
+    const router = useRouter();
+
+    useEffect(() => {
+        if (locale) setLanguage(locale);
+    }, [locale, setLanguage]);
+
+    const changeLanguage = () => {
+        if (alternateHref) {
+            setMenuOpen(false);
+            router.push(alternateHref);
+        } else {
+            toggleLang();
+        }
+    };
     const { openLoyalty } = useLoyalty();
     const t = translations[lang].nav;
 
@@ -21,12 +37,13 @@ export default function Navbar() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    const homePath = home ? '' : '/';
     const navLinks = [
-        { label: t.services, href: '#services' },
-        { label: t.gallery, href: '#gallery' },
-        { label: t.team, href: '#team' },
-        { label: t.about, href: '#about' },
-        { label: t.contact, href: '#contact' },
+        { label: t.services, href: homePath + '#services' },
+        { label: t.gallery, href: homePath + '#gallery' },
+        { label: t.team, href: homePath + '#team' },
+        { label: t.about, href: homePath + '#about' },
+        { label: t.contact, href: homePath + '#contact' },
     ];
 
     return (
@@ -50,7 +67,8 @@ export default function Navbar() {
             }}
         >
             <a
-                href="#"
+                href={home ? '#' : '/'}
+                onClick={() => setMenuOpen(false)}
                 aria-label={lang === 'en' ? 'Chicho Barbershop — Home' : 'Chicho Barbershop — Inicio'}
                 style={{ display: 'block', flexShrink: 0 }}
             >
@@ -105,7 +123,7 @@ export default function Navbar() {
 
                 {/* Language toggle */}
                 <button
-                    onClick={toggleLang}
+                    onClick={changeLanguage}
                     suppressHydrationWarning
                     style={{
                         display: 'flex',
@@ -116,7 +134,7 @@ export default function Navbar() {
                         cursor: 'pointer',
                         gap: '2px',
                     }}
-                    aria-label="Toggle language"
+                    aria-label={lang === 'en' ? 'Change language' : 'Cambiar idioma'}
                 >
                     {(['en', 'es'] as const).map((l) => (
                         <span
@@ -154,7 +172,7 @@ export default function Navbar() {
             {/* Mobile Hamburger */}
             <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'none', flexDirection: 'column', gap: '5px', padding: '4px' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'none', flexDirection: 'column', gap: '5px', padding: '4px', width: '44px', minHeight: '44px', alignItems: 'center', justifyContent: 'center' }}
                 className="mobile-menu-btn"
                 aria-label={lang === 'en' ? 'Toggle menu' : 'Abrir o cerrar menú'}
                 aria-expanded={menuOpen}
@@ -167,11 +185,11 @@ export default function Navbar() {
 
             {/* Mobile Dropdown */}
             {menuOpen && (
-                <div id="mobile-navigation" style={{
+                <div id="mobile-navigation" className="mobile-navigation" style={{
                     position: 'absolute', top: 'calc(100% + 0.5rem)', left: 0, right: 0,
                     background: 'rgba(10,10,10,0.98)', backdropFilter: 'blur(16px)',
                     border: '1px solid #2a2a2a', borderRadius: '12px',
-                    padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem',
+                    padding: '1rem', maxHeight: 'calc(100dvh - 8rem)', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.75rem',
                 }}>
                     {/* Language toggle mobile */}
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '0.75rem', borderBottom: '1px solid #1a1a1a' }}>
@@ -179,7 +197,8 @@ export default function Navbar() {
                             {lang === 'en' ? 'Language' : 'Idioma'}
                         </span>
                         <button
-                            onClick={toggleLang}
+                            onClick={changeLanguage}
+                            aria-label={lang === 'en' ? 'Change language' : 'Cambiar idioma'}
                             suppressHydrationWarning
                             style={{ display: 'flex', background: '#1a1a1a', border: '1px solid #2a2a2a', borderRadius: '100px', padding: '3px', cursor: 'pointer', gap: '2px' }}
                         >
@@ -254,6 +273,7 @@ export default function Navbar() {
             )}
 
             <style jsx>{`
+                @media (min-width: 901px) { .mobile-navigation { display: none !important; } }
                 @media (max-width: 900px) {
                     .desktop-nav { display: none !important; }
                     .mobile-menu-btn { display: flex !important; }

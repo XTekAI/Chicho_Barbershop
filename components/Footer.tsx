@@ -3,18 +3,19 @@
 import Image from 'next/image';
 import brandLogo from '@/public/chicho-logo.webp';
 
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage, type Lang } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
 
-export default function Footer() {
-    const { lang } = useLanguage();
+export default function Footer({ locale }: { locale?: Lang }) {
+    const { lang: preferredLanguage } = useLanguage();
+    const lang = locale ?? preferredLanguage;
     const t = translations[lang].footer;
 
     const quickLinks = [
-        { href: '#services', label: translations[lang].nav.services },
-        { href: '#gallery', label: translations[lang].nav.gallery },
-        { href: '#about', label: translations[lang].nav.about },
-        { href: '#contact', label: translations[lang].nav.contact },
+        { href: '/#services', label: translations[lang].nav.services },
+        { href: '/#gallery', label: translations[lang].nav.gallery },
+        { href: '/#about', label: translations[lang].nav.about },
+        { href: '/#contact', label: translations[lang].nav.contact },
     ];
 
     return (

@@ -26,47 +26,6 @@ export default function TeamProfile({ member }: { member: TeamMember }) {
 
     return (
         <div ref={mainRef} style={{ background: 'var(--black)', minHeight: '100vh' }}>
-            {/* Navigation bar */}
-            <nav style={{
-                position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
-                background: 'rgba(10, 10, 10, 0.95)', backdropFilter: 'blur(16px)',
-                borderBottom: '1px solid var(--border)',
-                padding: '1rem 1.5rem',
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-            }}>
-                <Link href="/" style={{
-                    display: 'flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none',
-                }}>
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect x="10" y="2" width="4" height="20" rx="2" fill="#00FF2A" opacity="0.2" />
-                        <path d="M10 2C10 2 14 6 14 12C14 18 10 22 10 22C8.89543 22 8 21.1046 8 20V4C8 2.89543 8.89543 2 10 2Z" fill="#00FF2A" opacity="0.5" />
-                        <path d="M14 2C15.1046 2 16 2.89543 16 4V20C16 21.1046 15.1046 22 14 22C14 22 10 18 10 12C10 6 14 2 14 2Z" fill="#00FF2A" />
-                        <rect x="8" y="1" width="8" height="3" rx="1.5" fill="#888" />
-                        <rect x="8" y="20" width="8" height="3" rx="1.5" fill="#888" />
-                    </svg>
-                    <span style={{
-                        fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.4rem',
-                        letterSpacing: '0.08em', color: 'white',
-                    }}>
-                        CHICHO <span style={{ color: '#00FF2A' }}>BARBERSHOP</span>
-                    </span>
-                </Link>
-                <Link href="/#team" style={{
-                    display: 'flex', alignItems: 'center', gap: '0.5rem',
-                    color: 'var(--muted)', textDecoration: 'none', fontSize: '0.85rem',
-                    fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase',
-                    transition: 'color 0.2s ease',
-                }}
-                    onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = '#00FF2A')}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--muted)')}
-                >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
-                    </svg>
-                    Back to Team
-                </Link>
-            </nav>
-
             {/* SECTION 1 — Profile Intro */}
             <section className="section-padding" style={{ paddingTop: '8rem', background: 'var(--black)' }}>
                 <div className="container-max">
