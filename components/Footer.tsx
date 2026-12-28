@@ -1,5 +1,8 @@
 'use client';
 
+import Image from 'next/image';
+import brandLogo from '@/public/chicho-logo.webp';
+
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
 
@@ -20,10 +23,14 @@ export default function Footer() {
                 <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: '3rem', marginBottom: '3rem' }} className="footer-grid">
                     {/* Brand */}
                     <div>
-                        <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.8rem', letterSpacing: '0.08em', color: 'white', marginBottom: '1rem' }}>
-                            CHICHO <span style={{ color: '#ADFF2F' }}>BARBERSHOP</span>
-                        </div>
-                        <p style={{ color: '#555', lineHeight: 1.7, fontSize: '0.875rem', maxWidth: '280px', marginBottom: '1.5rem' }}>{t.tagline}</p>
+                        <Image
+                            src={brandLogo}
+                            alt="Chicho Barbershop"
+                            width={128}
+                            height={144}
+                            style={{ marginBottom: '1rem' }}
+                        />
+                        <p style={{ color: '#888', lineHeight: 1.7, fontSize: '0.875rem', maxWidth: '280px', marginBottom: '1.5rem' }}>{t.tagline}</p>
                         <div style={{ display: 'flex', gap: '0.75rem' }}>
                             {[
                                 { href: 'https://www.instagram.com/chichobarbershop', label: 'Instagram', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="#ADFF2F"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" /></svg> },
@@ -46,7 +53,7 @@ export default function Footer() {
                         <h4 style={{ color: 'white', fontWeight: 600, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1.25rem' }}>{t.quickLinks}</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
                             {quickLinks.map(({ href, label }) => (
-                                <a key={href} href={href} style={{ color: '#555', textDecoration: 'none', fontSize: '0.875rem', transition: 'color 0.2s ease', cursor: 'pointer' }}
+                                <a key={href} href={href} style={{ color: '#888', textDecoration: 'none', fontSize: '0.875rem', transition: 'color 0.2s ease', cursor: 'pointer' }}
                                     onMouseEnter={(e) => ((e.target as HTMLElement).style.color = '#ADFF2F')}
                                     onMouseLeave={(e) => ((e.target as HTMLElement).style.color = '#555')}
                                 >
@@ -60,12 +67,12 @@ export default function Footer() {
                     <div>
                         <h4 style={{ color: 'white', fontWeight: 600, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1.25rem' }}>{t.contact}</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-                            <a href="tel:6093108842" style={{ color: '#555', textDecoration: 'none', fontSize: '0.875rem', transition: 'color 0.2s ease' }}
+                            <a href="tel:6093108842" style={{ color: '#888', textDecoration: 'none', fontSize: '0.875rem', transition: 'color 0.2s ease' }}
                                 onMouseEnter={(e) => ((e.target as HTMLElement).style.color = '#00FF2A')}
                                 onMouseLeave={(e) => ((e.target as HTMLElement).style.color = '#555')}
                             >(609) 310-8842</a>
                             <a href="https://www.google.com/maps/place/Chicho+Barbershop+LLC/@40.2236008,-74.7477965,17z/data=!3m1!4b1!4m6!3m5!1s0x89c15905d680000f:0xf9cfbe8453285485!8m2!3d40.2235967!4d-74.7452216!16s%2Fg%2F11yfqkx5c3" target="_blank" rel="noopener noreferrer"
-                                style={{ color: '#555', textDecoration: 'none', fontSize: '0.875rem', lineHeight: 1.5, transition: 'color 0.2s ease' }}
+                                style={{ color: '#888', textDecoration: 'none', fontSize: '0.875rem', lineHeight: 1.5, transition: 'color 0.2s ease' }}
                                 onMouseEnter={(e) => ((e.target as HTMLElement).style.color = '#00FF2A')}
                                 onMouseLeave={(e) => ((e.target as HTMLElement).style.color = '#555')}
                             >869 E State St<br />Trenton, NJ 08609</a>
@@ -78,7 +85,7 @@ export default function Footer() {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                             {t.days.map((item) => (
                                 <div key={item.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem' }}>
-                                    <span style={{ color: '#555', fontSize: '0.875rem' }}>{item.label}</span>
+                                    <span style={{ color: '#888', fontSize: '0.875rem' }}>{item.label}</span>
                                     <span style={{ color: '#00FF2A', fontSize: '0.875rem', fontWeight: 600 }}>{item.hours}</span>
                                 </div>
                             ))}
@@ -87,9 +94,9 @@ export default function Footer() {
                 </div>
 
                 <div style={{ borderTop: '1px solid #1a1a1a', paddingTop: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-                    <span style={{ color: '#333', fontSize: '0.8rem' }}>© {new Date().getFullYear()} Chicho Barbershop LLC. {t.copyright}</span>
-                    <span style={{ color: '#333', fontSize: '0.8rem' }}>869 E State St · Trenton, NJ · <span style={{ color: '#ADFF2F' }}>4.3★ on Google</span></span>
-                    <span style={{ color: '#333', fontSize: '0.8rem' }}>
+                    <span style={{ color: '#888', fontSize: '0.8rem' }}>© {new Date().getFullYear()} Chicho Barbershop LLC. {t.copyright}</span>
+                    <span style={{ color: '#888', fontSize: '0.8rem' }}>869 E State St · Trenton, NJ · <span style={{ color: '#ADFF2F' }}>4.3★ on Google</span></span>
+                    <span style={{ color: '#888', fontSize: '0.8rem' }}>
                         {t.websiteBy}{' '}
                         <a href="https://www.xtekai.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#ADFF2F', textDecoration: 'none', fontWeight: 600, transition: 'opacity 0.2s ease' }}
                             onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = '0.7')}

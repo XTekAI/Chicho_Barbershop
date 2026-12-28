@@ -1,5 +1,8 @@
 'use client';
 
+import Image from 'next/image';
+import brandLogo from '@/public/chicho-logo.webp';
+
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useLoyalty } from '@/context/LoyaltyContext';
@@ -35,7 +38,7 @@ export default function Navbar() {
                 right: '1rem',
                 zIndex: 1000,
                 borderRadius: '12px',
-                padding: '1rem 1.5rem',
+                padding: '0.5rem 1.5rem',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -46,22 +49,12 @@ export default function Navbar() {
                 boxShadow: scrolled ? '0 8px 32px rgba(0,0,0,0.6)' : 'none',
             }}
         >
-            {/* Logo */}
             <a
                 href="#"
-                aria-label="Chicho Barbershop — Home"
-                style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none' }}
+                aria-label={lang === 'en' ? 'Chicho Barbershop — Home' : 'Chicho Barbershop — Inicio'}
+                style={{ display: 'block', flexShrink: 0 }}
             >
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="10" y="2" width="4" height="20" rx="2" fill="#ADFF2F" opacity="0.2" />
-                    <path d="M10 2C10 2 14 6 14 12C14 18 10 22 10 22C8.89543 22 8 21.1046 8 20V4C8 2.89543 8.89543 2 10 2Z" fill="#ADFF2F" opacity="0.5" />
-                    <path d="M14 2C15.1046 2 16 2.89543 16 4V20C16 21.1046 15.1046 22 14 22C14 22 10 18 10 12C10 6 14 2 14 2Z" fill="#ADFF2F" />
-                    <rect x="8" y="1" width="8" height="3" rx="1.5" fill="#888" />
-                    <rect x="8" y="20" width="8" height="3" rx="1.5" fill="#888" />
-                </svg>
-                <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.4rem', letterSpacing: '0.08em', color: 'white' }}>
-                    CHICHO <span style={{ color: '#ADFF2F' }}>BARBERSHOP</span>
-                </span>
+                <Image src={brandLogo} alt="" width={64} height={72} loading="eager" />
             </a>
 
             {/* Desktop Nav */}
@@ -163,7 +156,9 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(!menuOpen)}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'none', flexDirection: 'column', gap: '5px', padding: '4px' }}
                 className="mobile-menu-btn"
-                aria-label="Toggle menu"
+                aria-label={lang === 'en' ? 'Toggle menu' : 'Abrir o cerrar menú'}
+                aria-expanded={menuOpen}
+                aria-controls={menuOpen ? 'mobile-navigation' : undefined}
             >
                 {[0, 1, 2].map((i) => (
                     <span key={i} style={{ display: 'block', width: '22px', height: '2px', background: '#ADFF2F', transition: 'all 0.3s ease' }} />
@@ -172,7 +167,7 @@ export default function Navbar() {
 
             {/* Mobile Dropdown */}
             {menuOpen && (
-                <div style={{
+                <div id="mobile-navigation" style={{
                     position: 'absolute', top: 'calc(100% + 0.5rem)', left: 0, right: 0,
                     background: 'rgba(10,10,10,0.98)', backdropFilter: 'blur(16px)',
                     border: '1px solid #2a2a2a', borderRadius: '12px',
@@ -259,7 +254,7 @@ export default function Navbar() {
             )}
 
             <style jsx>{`
-                @media (max-width: 768px) {
+                @media (max-width: 900px) {
                     .desktop-nav { display: none !important; }
                     .mobile-menu-btn { display: flex !important; }
                 }

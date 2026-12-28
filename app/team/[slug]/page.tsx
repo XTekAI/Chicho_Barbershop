@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!member) return {};
     return {
         title: `${member.name} — ${member.role} | Chicho Barbershop`,
+        alternates: { canonical: "/team/" + member.slug },
         description: `${member.shortBio} Book an appointment with ${member.name} at Chicho Barbershop in Trenton, NJ.`,
     };
 }

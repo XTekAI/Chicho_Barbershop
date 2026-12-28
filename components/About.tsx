@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
@@ -31,8 +32,9 @@ export default function About() {
                     {/* Left — Visual */}
                     <div className="reveal" style={{ position: 'relative' }}>
                         <div style={{ borderRadius: '16px', border: '1px solid #2a2a2a', minHeight: '320px', height: 'auto', aspectRatio: '3/4', maxHeight: '460px', position: 'relative', overflow: 'hidden' }}>
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/business.jpg" alt="Chicho Barbershop exterior" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }} />
+                            <Image src="/business.jpg" alt="Chicho Barbershop exterior" fill
+                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 560px"
+                                style={{ objectFit: 'cover', objectPosition: 'center 30%' }} />
                             <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '80px', background: 'linear-gradient(to top, rgba(0,0,0,0.6), transparent)' }} />
                         </div>
                         <div style={{ position: 'absolute', bottom: '-1rem', right: '1rem', background: '#ADFF2F', color: '#0a0a0a', borderRadius: '12px', padding: '1.25rem 1.5rem', textAlign: 'center', boxShadow: '0 8px 32px rgba(173,255,47,0.3)' }}>

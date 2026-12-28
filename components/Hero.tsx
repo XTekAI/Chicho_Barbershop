@@ -1,12 +1,18 @@
 'use client';
 
 import Image from 'next/image';
+import { useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
 
 export default function Hero() {
     const { lang } = useLanguage();
     const t = translations[lang].hero;
+
+    useEffect(() => {
+        document.documentElement.lang = lang;
+        return () => { document.documentElement.lang = 'en'; };
+    }, [lang]);
 
     return (
         <section id="hero" style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
@@ -20,7 +26,7 @@ export default function Hero() {
             {/* Content */}
             <div className="container-max" style={{ position: 'relative', zIndex: 1, padding: '0 1.5rem', paddingTop: '7rem', paddingBottom: '4rem' }}>
                 {/* Badge */}
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(173,255,47,0.1)', border: '1px solid rgba(173,255,47,0.3)', borderRadius: '100px', padding: '0.35rem 1rem', marginBottom: '2rem', animation: 'fadeInUp 0.6s ease forwards' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(173,255,47,0.1)', border: '1px solid rgba(173,255,47,0.3)', borderRadius: '100px', padding: '0.35rem 1rem', marginBottom: '2rem' }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="#ADFF2F" aria-hidden="true">
                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                     </svg>
@@ -30,20 +36,19 @@ export default function Hero() {
                 </div>
 
                 {/* Headline */}
-                <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 'clamp(3.5rem, 9vw, 7rem)', lineHeight: 0.95, color: 'white', marginBottom: '1.5rem', animation: 'fadeInUp 0.7s ease 0.1s both', maxWidth: '650px' }}>
+                <h1 style={{ fontFamily: "var(--font-bebas), sans-serif", fontSize: "clamp(2.85rem, 8vw, 7rem)", lineHeight: 0.95, color: 'white', marginBottom: '1.5rem', maxWidth: '650px' }}>
                     {t.line1}{' '}
                     <span style={{ color: '#ADFF2F' }}>{t.line2}</span>
-                    {' '}{t.line3}
                 </h1>
 
                 {/* Subheadline */}
-                <p style={{ color: '#aaa', fontSize: 'clamp(1rem, 2vw, 1.15rem)', maxWidth: '520px', lineHeight: 1.7, marginBottom: '2.5rem', animation: 'fadeInUp 0.7s ease 0.2s both' }}>
+                <p style={{ color: '#aaa', fontSize: 'clamp(1rem, 2vw, 1.15rem)', maxWidth: '520px', lineHeight: 1.7, marginBottom: '2.5rem' }}>
                     {t.sub}
                 </p>
 
                 {/* CTA Buttons */}
-                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', animation: 'fadeInUp 0.7s ease 0.3s both' }}>
-                    <a href="https://book.squareup.com/appointments/fizei3yso5d64r/location/LE9WWBS6A0PFZ/services" target="_blank" rel="noopener noreferrer" className="btn-primary glow-pulse">
+                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                    <a href="https://book.squareup.com/appointments/fizei3yso5d64r/location/LE9WWBS6A0PFZ/services" target="_blank" rel="noopener noreferrer" className="btn-primary">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
                         </svg>
@@ -58,7 +63,7 @@ export default function Hero() {
                 </div>
 
                 {/* Stats bar */}
-                <div className="hero-stats" style={{ display: 'flex', gap: '2rem', marginTop: '3rem', flexWrap: 'wrap', animation: 'fadeInUp 0.7s ease 0.4s both' }}>
+                <div className="hero-stats" style={{ display: 'flex', gap: '2rem', marginTop: '3rem', flexWrap: 'wrap' }}>
                     {[
                         { value: '4.3★', label: t.stats.rating },
                         { value: '10+', label: t.stats.experience },
@@ -70,12 +75,6 @@ export default function Hero() {
                         </div>
                     ))}
                 </div>
-            </div>
-
-            {/* Scroll indicator */}
-            <div style={{ position: 'absolute', bottom: '2rem', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', animation: 'fadeInUp 1s ease 0.8s both' }}>
-                <span style={{ color: '#555', fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>{t.scroll}</span>
-                <div style={{ width: '1px', height: '40px', background: 'linear-gradient(to bottom, #ADFF2F, transparent)', animation: 'fadeInUp 1.5s ease infinite' }} />
             </div>
 
             <style jsx>{`

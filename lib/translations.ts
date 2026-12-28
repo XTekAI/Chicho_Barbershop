@@ -11,13 +11,11 @@ export const translations = {
         },
         hero: {
             badge: 'Rated 4.3★ on Google · Trenton, NJ',
-            line1: 'LOOK SHARP.',
-            line2: 'FEEL',
-            line3: 'CONFIDENT.',
+            line1: 'BARBERSHOP',
+            line2: 'IN TRENTON, NJ',
             sub: 'Premium haircuts, fades, beard trims & hot towel shaves at Chicho Barbershop LLC. Walk-ins welcome — your best look is one visit away.',
             bookCta: 'Book Appointment',
             viewServices: 'View Services',
-            scroll: 'Scroll',
             stats: {
                 rating: 'Google Rating',
                 experience: 'Years Experience',
@@ -130,13 +128,11 @@ export const translations = {
         },
         hero: {
             badge: 'Calificado 4.3★ en Google · Trenton, NJ',
-            line1: 'LUCE BIEN.',
-            line2: 'SIÉNTETE',
-            line3: 'SEGURO.',
+            line1: 'BARBERÍA',
+            line2: 'EN TRENTON, NJ',
             sub: 'Cortes premium, fades, arreglo de barba y afeitado con toalla caliente en Chicho Barbershop. Sin cita previa — tu mejor look está a una visita.',
             bookCta: 'Reservar Cita',
             viewServices: 'Ver Servicios',
-            scroll: 'Bajar',
             stats: {
                 rating: 'Calif. Google',
                 experience: 'Años de Experiencia',
